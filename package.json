@@ -1,0 +1,56 @@
+{
+  "name": "git-storage",
+  "version": "0.1.0",
+  "description": "📦 Git-backed state management for web apps — auto-commit, time-travel, branch-aware. Any framework.",
+  "keywords": [
+    "git",
+    "storage",
+    "state-management",
+    "time-travel",
+    "version-control",
+    "auto-commit",
+    "file-storage",
+    "backup"
+  ],
+  "homepage": "https://github.com/SuperInstance/git-storage",
+  "bugs": {
+    "url": "https://github.com/SuperInstance/git-storage/issues"
+  },
+  "license": "MIT",
+  "author": "SuperInstance (https://github.com/SuperInstance)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuperInstance/git-storage.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsx build.ts",
+    "prepublishOnly": "npm run build",
+    "test": "tsx src/__tests__/git-storage.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
